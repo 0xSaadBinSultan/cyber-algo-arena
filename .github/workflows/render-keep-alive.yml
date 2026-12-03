@@ -15,5 +15,7 @@ jobs:
       - name: Ping live Render server
         run: |
           set -euo pipefail
-          curl --fail --silent --show-error --max-time 20 \
-            https://cyber-algo-arena-3.onrender.com/api/health/live >/dev/null
+          # A sleeping Render instance can take about a minute to start.
+          curl --fail --silent --show-error --max-time 120 \
+            https://cyber-algo-arena-3.onrender.com/api/health/live \
+            | jq -e '.status == "UP"' >/dev/null
