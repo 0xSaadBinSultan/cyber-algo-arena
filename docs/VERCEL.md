@@ -46,11 +46,10 @@ Vercel Hobby uses dynamic outgoing addresses. Atlas connectivity may require an
 explicitly approved broader IP access list. Do not silently enable access from
 anywhere or put database credentials in source control.
 
-Before frontend cutover, verify backend `/api/health/ready` reports `READY` and
-database `UP`; then test login, challenge attachments, accepted and wrong-answer CP
-submissions, and administrator access. Change the frontend's three Render rewrite
-destinations only after these checks pass. Retain the previous configuration for
-rollback.
+After a backend release, verify `/api/health/ready` reports `READY` and database
+`UP` through both the backend and frontend URLs. Then test login, challenge
+attachments, accepted and wrong-answer CP submissions, and administrator access.
+The frontend's three rewrites in `vercel.json` point to the Vercel backend.
 
 ## Runtime limits
 

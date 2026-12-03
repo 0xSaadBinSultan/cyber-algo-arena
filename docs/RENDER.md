@@ -1,6 +1,10 @@
-# Render deployment and teacher demo
+# Render rollback deployment and teacher demo
 
-The Java backend and the current frontend are served together by Render. Use the Render URL for the presentation. A Vercel frontend must proxy `/api/*` to Render; Vercel does not run the Java backend.
+The production frontend and Java backend run on Vercel. See the
+[Vercel deployment guide](VERCEL.md) for production releases. The Render service
+can serve both the frontend and backend as a rollback option. Check
+`/api/health/ready` before routing traffic there. The fallback service can sleep
+between requests.
 
 ## Render service
 

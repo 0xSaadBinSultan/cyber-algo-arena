@@ -180,11 +180,12 @@ Temporary root-level patch scripts from earlier development are no longer part o
 
 ## Final-project walkthrough and deployment
 
-See [Render setup, real judge configuration, presentation steps, and limitations](docs/RENDER.md).
-
-The live frontend now proxies its API and `/admin` routes to a separate Vercel
+The live Vercel frontend proxies its API and `/admin` routes to a separate Vercel
 backend. See [Vercel backend releases and runtime limits](docs/VERCEL.md) for the
-deployment procedure; Render remains available for rollback.
+production deployment procedure.
+
+See [Render rollback setup, judge configuration, and presentation steps](docs/RENDER.md)
+for the optional fallback deployment.
 
 See [search visibility and public learning pages](docs/SEARCH.md) for SEO content,
 the sitemap, and Google Search Console maintenance.
